@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Secret Number Game</title>
+  <style>
+    body {
+      background-color: #121212;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 80px;
+    }
+    input, button {
+      padding: 10px;
+      font-size: 16px;
+      margin: 5px;
+      border-radius: 6px;
+    }
+    button {
+      background-color: #00c853;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Secret Number Game</h1>
+  <p>Guess a number between 1 and 100!</p>
+
+  <input type="number" id="guessInput" placeholder="Enter a number">
+  <button onclick="checkGuess()">Check</button>
+
+  <h2 id="message"></h2>
+  <p id="attempts">Attempts: 0</p>
+
+  <script>
+    let secretNumber = Math.floor(Math.random() * 100) + 1;
+    let tries = 0;
+
+    function checkGuess() {
+      let userGuess = Number(document.getElementById("guessInput").value);
+      tries = tries + 1;
+      document.getElementById("attempts").innerText = "Attempts: " + tries;
+
+      if (userGuess === secretNumber) {
+        document.getElementById("message").innerText = "Correct! You Won!";
+      } else if (userGuess < secretNumber) {
+        document.getElementById("message").innerText = "Try a HIGHER number!";
+      } else {
+        document.getElementById("message").innerText = "Try a LOWER number!";
+      }
+    }
+  </script>
+
+</body>
+</html>
